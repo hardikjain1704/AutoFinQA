@@ -1,7 +1,8 @@
 import importlib.metadata
 packages = [
     "deepeval",
-    "langchain_mongodb"
+    "langchain_mongodb",
+    "einops"
     ]
 for pkg in packages:
     try:
