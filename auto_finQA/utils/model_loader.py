@@ -65,7 +65,7 @@ class ModelLoader:
                 log.info(f"Loading LOCAL HuggingFace embeddings on {device}")
                 return HuggingFaceEmbeddings(
                     model_name=model_name,
-                    model_kwargs={"device": device},
+                    model_kwargs={"device": device, "trust_remote_code": True,},
                     encode_kwargs={"normalize_embeddings": True}
                 )
             else:

@@ -1,3 +1,59 @@
+# # config.yaml
+
+# mongodb:
+#   db_name: "autofinqa_db"
+#   collection_name: "financial_documents"
+#   index_name: "vector_index"
+
+# astra_db:
+#   collection_name: "financedata"
+
+# embedding_model:
+#   # provider: "google"
+#   # model_name: "models/text-embedding-004"
+#   # provider: "hf"
+#   # model_name: "intfloat/e5-large-v2"
+#   # device: "cpu" # "cuda" or "cpu" (optional)
+#   provider: "hf"
+#   model_name: "sentence-transformers/all-MiniLM-L6-v2"
+#   device: "cpu" # "cuda" or "cpu" (optional)
+
+
+# retriever:
+#   top_k: 15
+#   fetch_k: 50
+#   lambda_mult: 0.8
+
+# llm:
+#   groq:
+#     provider: "groq"
+#     # # Primary "Smart" Model (Agent & Final Answer)
+#     # model_name: "llama-3.3-70b-versatile"
+    
+#     # # Secondary "Fast" Model (Router, Grader, Rewriter)
+#     # # This model has much higher rate limits
+#     # fast_model_name: "llama-3.1-8b-instant"
+    
+#     # Primary "Smart" Model
+#     model_name: "openai/gpt-oss-120b"
+
+#     # Secondary "Fast" Model
+#     fast_model_name: "openai/gpt-oss-20b"
+#     temperature: 0
+#     max_output_tokens: 2048
+
+#   google:
+#     provider: "google"
+#     model_name: "gemini-2.0-flash"
+#     temperature: 0
+#     max_output_tokens: 2048
+
+#   openai:
+#      provider: "openai"
+#      model_name: "gpt-4o"
+#      temperature: 0
+
+
 # config.yaml
 
 mongodb:
@@ -11,11 +67,9 @@ astra_db:
 embedding_model:
   # provider: "google"
   # model_name: "models/text-embedding-004"
-  # provider: "hf"
-  # model_name: "intfloat/e5-large-v2"
-  # device: "cpu" # "cuda" or "cpu" (optional)
   provider: "hf"
-  model_name: "sentence-transformers/all-MiniLM-L6-v2"
+  # model_name: "intfloat/e5-large-v2"
+  model_name: "nomic-ai/nomic-embed-text-v1.5"
   device: "cpu" # "cuda" or "cpu" (optional)
 
 
@@ -27,21 +81,25 @@ retriever:
 llm:
   groq:
     provider: "groq"
-    # # Primary "Smart" Model (Agent & Final Answer)
-    # model_name: "llama-3.3-70b-versatile"
-    
-    # # Secondary "Fast" Model (Router, Grader, Rewriter)
-    # # This model has much higher rate limits
-    # fast_model_name: "llama-3.1-8b-instant"
-    
-    # Primary "Smart" Model
+    # Primary "Smart" Model (Agent & Final Answer)
     model_name: "openai/gpt-oss-120b"
-
-    # Secondary "Fast" Model
-    fast_model_name: "openai/gpt-oss-20b"
+    
+    # Secondary "Fast" Model (Router, Grader, Rewriter)
+    # This model has much higher rate limits
+    fast_model_name: "openai/gpt-oss-120b" 
+    
     temperature: 0
     max_output_tokens: 2048
 
+  cerebras:
+    provider: "cerebras"
+    # model_name: "llama-3.3-70b" 
+    # fast_model_name: "qwen-3-235b-a22b-instruct-2507" 
+    model_name: "gpt-oss-120b"
+    fast_model_name: "qwen-3.8-27b" 
+    temperature: 0
+    max_output_tokens: 2048
+    
   google:
     provider: "google"
     model_name: "gemini-2.0-flash"
@@ -52,3 +110,6 @@ llm:
      provider: "openai"
      model_name: "gpt-4o"
      temperature: 0
+
+system:
+  device: "auto" # Options: "auto", "cuda", "cpu"
